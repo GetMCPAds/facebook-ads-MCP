@@ -6,7 +6,7 @@
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) server for the
 **Facebook (Meta) Ads Marketing API**. It lets Claude, ChatGPT, Cursor or any MCP client
-read and analyse your advertising data — and, if you choose, change it.
+read and analyse your advertising data, and change it if you choose to.
 
 You run it. Your token stays on your machine. Nothing is proxied through a third party.
 
@@ -21,7 +21,7 @@ npx -y @getmcpads/facebook-ads-mcp
 | | |
 |---|---|
 | **34 read tools** | Campaigns, ad sets, ads, creatives, audiences, pixels, catalogs, Pages, Instagram, activity logs, A/B tests and lift studies |
-| **10 write tools** | Off by default. Status, budgets, schedules, renames, campaign creation — each one **previews before it applies** |
+| **10 write tools** | Off by default. Status, budgets, schedules, renames, campaign creation. Each one **previews before it applies** |
 | **190 metrics** | Including derived ones computed client-side (ROAS, CPA, frequency, hook rate, attribution-window views) |
 | **56 breakdowns · 90 dimensions** | With a compatibility matrix that catches invalid combinations *before* they hit the API |
 | **7 resources** | Live catalogues the model can read: metrics, breakdowns, compatibility rules, 11 workflow recipes |
@@ -48,10 +48,10 @@ Here is an honest comparison, because the right choice depends on what you need.
 |---|---|---|
 | Hosting | Meta-hosted, remote | **You host it.** stdio, local process |
 | Data path | Through Meta's endpoint | **Direct to the Graph API.** No intermediary |
-| Auth | Meta Business OAuth, 2 clicks | You bring a token — more setup (see below) |
+| Auth | Meta Business OAuth, 2 clicks | You bring a token, which is more setup (see below) |
 | Tools | 29 | **44** (34 read + 10 write) |
 | Writes | Applied directly | **Preview first**, applied only on `confirm: true` |
-| Metric compatibility | — | **Query planner splits incompatible requests** |
+| Metric compatibility | None | **Query planner splits incompatible requests** |
 | Auditable | No | **Yes.** Apache-2.0, read every line |
 | Modifiable | No | **Fork it** |
 | Help Center search | ✅ | ❌ |
@@ -70,7 +70,7 @@ This is the one step that takes real effort, and it's worth doing properly.
 You need a Meta access token with **`ads_read`**. There are three ways to get one; the
 second is the one we recommend.
 
-### Recommended — System User token (does not expire)
+### Recommended: System User token (does not expire)
 
 A System User belongs to your Business, not to a person. Its token survives password
 changes and staff departures, and **needs no App Review** to access ad accounts your
@@ -87,7 +87,7 @@ Business already owns.
 
 📖 [Meta's System User documentation](https://developers.facebook.com/docs/marketing-api/system-users)
 
-### Quick test — Graph API Explorer (expires in ~1 hour)
+### Quick test: Graph API Explorer (expires in ~1 hour)
 
 Fine for trying the server out, useless for daily work.
 [Graph API Explorer](https://developers.facebook.com/tools/explorer/) → select your app →
@@ -104,13 +104,13 @@ Exchange a short-lived token for a 60-day one. You will have to redo this every 
 |---|---|
 | `ads_read` | **Always.** Campaigns, insights, everything read-only |
 | `ads_management` | Only if you set `META_ENABLE_WRITES=1` |
-| `business_management` | Optional — Business Manager asset discovery |
-| `pages_show_list`, `pages_read_engagement` | Optional — Page posts and organic enrichment |
-| `instagram_basic` | Optional — linked Instagram accounts |
-| `catalog_management` | Optional — product catalog reads |
+| `business_management` | Optional. Business Manager asset discovery |
+| `pages_show_list`, `pages_read_engagement` | Optional. Page posts and organic enrichment |
+| `instagram_basic` | Optional. Linked Instagram accounts |
+| `catalog_management` | Optional. Product catalog reads |
 
 Run **`meta_health_check`** as your first call: it reports which scopes you actually have
-and which ones are missing for the tools you tried to use — without printing your token.
+and which ones are missing for the tools you tried to use, without printing your token.
 
 ---
 
@@ -161,7 +161,7 @@ npm start
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `META_ACCESS_TOKEN` | — | **Required.** Your Meta access token |
+| `META_ACCESS_TOKEN` | none | **Required.** Your Meta access token |
 | `META_ENABLE_WRITES` | *unset* | Set to `1` to register the 10 write tools |
 | `META_API_VERSION` | `v26.0` | Graph API version. Override to pin another |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
@@ -203,7 +203,7 @@ Two further guardrails:
 - **`meta_create_campaign` always creates the campaign `PAUSED`.** There is no option to
   create it active.
 - **Budgets are converted to minor units per currency.** The yen, the won and the CFA franc
-  have no subunit — sending 1250 for ¥12.50 would multiply the spend by a hundred. The
+  have no subunit, so sending 1250 for ¥12.50 would multiply the spend by a hundred. The
   server knows the zero-decimal currencies.
 
 | Tool | What it changes |
@@ -236,7 +236,7 @@ Two further guardrails:
 | `meta_get_campaigns` / `meta_get_adsets` / `meta_get_ads` | List entities, filterable by parent |
 | `meta_get_campaign_structure` | Full hierarchy: campaigns → ad sets → ads |
 | `meta_search_entities` | Search by name within an account |
-| `meta_get_ad_activity` | Activity log — who changed what, when |
+| `meta_get_ad_activity` | Activity log: who changed what, and when |
 
 ### Performance
 | Tool | Purpose |
@@ -307,7 +307,8 @@ deliberately **excludes lead records**, which carry personal data.
 
 ## Security
 
-The server holds a credential that can read — and optionally modify — live ad accounts.
+The server holds a credential that can read live ad accounts, and modify them when writes
+are enabled.
 Concretely:
 
 - **The token is never logged**, at any log level, and never written to disk.
@@ -316,7 +317,7 @@ Concretely:
 - **Redirects are refused once a token is attached**, so a redirect cannot forward your
   credential elsewhere. *Covered by tests.*
 - **No telemetry.** The server makes no network call other than to the Graph API. There is
-  no analytics, no phone-home, and no usage reporting — you can verify this by grepping
+  no analytics, no phone-home, and no usage reporting. You can verify this by grepping
   the source for `fetch`.
 
 Full policy and reporting instructions: [SECURITY.md](SECURITY.md).
@@ -325,7 +326,7 @@ Full policy and reporting instructions: [SECURITY.md](SECURITY.md).
 
 ## Looking for a managed, multi-platform version?
 
-This server does one platform, on your machine, with your token — on purpose.
+This server does one platform, on your machine, with your token. That is on purpose.
 
 If you'd rather not run it yourself, or you need Facebook Ads **alongside Google Ads,
 TikTok Ads, Pinterest Ads, GA4 and Search Console** behind one endpoint, with hosted OAuth
@@ -338,12 +339,12 @@ either way.
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Please read [SECURITY.md](SECURITY.md) before reporting anything security-related.
 
 ## Licence
 
-[Apache License 2.0](LICENSE) — see [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE). See also [NOTICE](NOTICE).
 
 Facebook, Meta, Instagram and the Meta Marketing API are trademarks of Meta Platforms, Inc.
 **This project is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc.**

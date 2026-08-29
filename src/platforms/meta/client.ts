@@ -1,11 +1,11 @@
 /**
- * facebook-ads-MCP — an open-source MCP server for the Facebook (Meta) Ads API.
- * Copyright 2026 GetMCPAds — https://www.getmcpads.com
+ * facebook-ads-MCP: an open-source MCP server for the Facebook (Meta) Ads API.
+ * Copyright 2026 GetMCPAds. https://www.getmcpads.com
  * SPDX-License-Identifier: Apache-2.0
  */
 // ============================================
 // META GRAPH API CLIENT (READ-ONLY)
-// Meta Graph API client — handles read-only
+// Meta Graph API client for read-only calls.
 // communication with Meta Marketing API
 // ============================================
 
@@ -51,7 +51,7 @@ export function assertSafeMetaGraphUrl(rawUrl: string, apiVersion: string): URL 
 }
 
 // ============================================
-// TYPES (inlined — no external dependency)
+// TYPES (inlined, so there is no external dependency)
 // ============================================
 
 export interface MetaApiError {
@@ -185,9 +185,9 @@ export class MetaApiException extends Error {
   public readonly fbtraceId?: string;
 
   constructor(error: MetaApiError) {
-    // Include error_user_msg in the message if available — it has the actual detail
+    // Include error_user_msg when present, since it carries the actual detail
     const fullMessage = error.error_user_msg
-      ? `${error.message} — ${error.error_user_msg}`
+      ? `${error.message}: ${error.error_user_msg}`
       : error.message;
     super(fullMessage);
     this.name = "MetaApiException";
@@ -289,7 +289,7 @@ function normalizeInsightRow(row: InsightRow): InsightRow {
 // ============================================
 
 /**
- * Meta Graph API Client — read-only.
+ * Meta Graph API client, read-only.
  * Accepts an access token via constructor and makes only
  * GET requests against the Meta Marketing API.
  */

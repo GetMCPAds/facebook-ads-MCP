@@ -1,6 +1,6 @@
 /**
- * facebook-ads-MCP — an open-source MCP server for the Facebook (Meta) Ads API.
- * Copyright 2026 GetMCPAds — https://www.getmcpads.com
+ * facebook-ads-MCP: an open-source MCP server for the Facebook (Meta) Ads API.
+ * Copyright 2026 GetMCPAds. https://www.getmcpads.com
  * SPDX-License-Identifier: Apache-2.0
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -30,12 +30,12 @@ export function createServer(config: ServerConfig): McpServer {
   if (config.meta) {
     registerMeta(server, config.meta);
     logger.system(
-      `facebook-ads-mcp v${PACKAGE_VERSION} ready — writes ${
+      `facebook-ads-mcp v${PACKAGE_VERSION} ready, writes ${
         config.meta.enableWrites ? "enabled" : "disabled"
       }`,
     );
   } else {
-    logger.system(`facebook-ads-mcp v${PACKAGE_VERSION} ready — no credentials, no tools exposed`);
+    logger.system(`facebook-ads-mcp v${PACKAGE_VERSION} ready, no credentials set, no tools exposed`);
   }
 
   return server;

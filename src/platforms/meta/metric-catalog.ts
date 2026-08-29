@@ -1,6 +1,6 @@
 /**
- * facebook-ads-MCP — an open-source MCP server for the Facebook (Meta) Ads API.
- * Copyright 2026 GetMCPAds — https://www.getmcpads.com
+ * facebook-ads-MCP: an open-source MCP server for the Facebook (Meta) Ads API.
+ * Copyright 2026 GetMCPAds. https://www.getmcpads.com
  * SPDX-License-Identifier: Apache-2.0
  */
 import type { MetricDefinition } from "./types.js";
@@ -279,7 +279,7 @@ export const METRIC_CATALOG: MetricDefinition[] = [
   {
     key: "cpp",
     name: "Cost per Person",
-    description: "DEPRECATED: Cost per 1,000 people reached. Removed from UI — confusing metric name.",
+    description: "DEPRECATED: Cost per 1,000 people reached. Removed from the UI because the metric name was confusing.",
     category: "cost",
     type: "native",
     format: "currency",

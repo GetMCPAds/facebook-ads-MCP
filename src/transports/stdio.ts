@@ -1,6 +1,6 @@
 /**
- * facebook-ads-MCP — an open-source MCP server for the Facebook (Meta) Ads API.
- * Copyright 2026 GetMCPAds — https://www.getmcpads.com
+ * facebook-ads-MCP: an open-source MCP server for the Facebook (Meta) Ads API.
+ * Copyright 2026 GetMCPAds. https://www.getmcpads.com
  * SPDX-License-Identifier: Apache-2.0
  */
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -14,5 +14,5 @@ export async function startStdioTransport(server: McpServer): Promise<void> {
   const transport = new StdioServerTransport();
   logger.system("Starting stdio transport...");
   await server.connect(transport);
-  logger.system("Stdio transport connected — waiting for MCP client");
+  logger.system("Stdio transport connected, waiting for MCP client");
 }

@@ -23,7 +23,7 @@ All four must pass. CI runs them on Node 18, 20 and 22.
 ## Ground rules
 
 **Never commit a token.** `.env` is gitignored. Before opening a PR, re-read
-your diff for anything starting with `EAA` — that is the prefix of a Meta
+your diff for anything starting with `EAA`, which is the prefix of a Meta
 access token.
 
 **Tests use recorded or synthetic data.** Do not add a test that needs live
@@ -32,7 +32,7 @@ credentials to pass; CI has none.
 **Metric and breakdown catalogues are the load-bearing part.** If you add or
 change an entry in `metric-catalog.ts`, `breakdown-catalog.ts`,
 `dimension-catalog.ts` or `compatibility-rules.ts`, say in the PR description
-where the rule comes from — a link to the Meta documentation, or the API error
+where the rule comes from: a link to the Meta documentation, or the API error
 you observed. A plausible-looking rule that is wrong is worse than a missing
 one, because the query planner trusts it.
 
@@ -61,7 +61,7 @@ describe what you checked.
 Open an issue with: what you called, what you expected, what you got, and the
 Graph API version in use. Redact IDs and tokens.
 
-For anything security-related, do not open an issue — see [SECURITY.md](SECURITY.md).
+For anything security-related, do not open an issue. See [SECURITY.md](SECURITY.md).
 
 ## Licence
 

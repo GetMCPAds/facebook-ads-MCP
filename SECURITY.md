@@ -1,7 +1,7 @@
 # Security Policy
 
-This server holds an access token that can read — and, when writes are enabled,
-modify — live advertising accounts. We take reports seriously.
+This server holds an access token that can read live advertising accounts, and modify
+them when writes are enabled. We take reports seriously.
 
 ## Reporting a vulnerability
 
@@ -42,8 +42,8 @@ you ask us not to.
   has your permissions.
 - Your MCP client config file is usually plain text on disk. Check its
   permissions, and never commit it.
-- Rotate the token if you suspect exposure — Meta lets you revoke a System User
-  token from Business Settings immediately.
+- Rotate the token if you suspect exposure. Meta lets you revoke a System User token
+  from Business Settings immediately.
 
 ## Scope
 

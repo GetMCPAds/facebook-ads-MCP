@@ -62,3 +62,32 @@ test("README tool counts match reality", async () => {
   assert.match(README, new RegExp(`\\*\\*${reads.length} read tools\\*\\*`));
   assert.match(README, new RegExp(`\\*\\*${writes.length} write tools\\*\\*`));
 });
+
+test("published prose uses no em dashes", async () => {
+  const { readdirSync } = await import("node:fs");
+  const files = [
+    "README.md", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+    "NOTICE", ".env.example",
+  ];
+  const srcFiles = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })) {
+      if (entry.isDirectory()) walk(`${dir}/${entry.name}`);
+      else if (entry.name.endsWith(".ts")) srcFiles.push(`${dir}/${entry.name}`);
+    }
+  };
+  walk("src");
+
+  const offenders = [];
+  for (const file of [...files, ...srcFiles]) {
+    const text = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    text.split("\n").forEach((line, i) => {
+      if (line.includes("—")) offenders.push(`${file}:${i + 1}`);
+    });
+  }
+  assert.deepEqual(
+    offenders,
+    [],
+    `Em dashes are not used in this project. Rewrite the sentence instead of swapping the character. Found at: ${offenders.join(", ")}`,
+  );
+});
