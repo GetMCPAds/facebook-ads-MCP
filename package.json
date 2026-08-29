@@ -1,13 +1,13 @@
 {
-  "name": "@getmcpads/facebook-ads-mcp",
+  "name": "@getmcpads/meta-ads-mcp-server",
   "version": "1.0.0",
-  "description": "Open-source MCP server for the Facebook (Meta) Ads Marketing API. 34 read tools and 10 write tools that preview before they apply, 170+ metrics, 43+ breakdowns. Self-hosted, bring your own token.",
+  "description": "Open-source MCP server for the Meta (Facebook & Instagram) Ads Marketing API. 34 read tools and 10 write tools that preview before they apply, 190 metrics, 56 breakdowns. Self-hosted, bring your own token.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "facebook-ads-mcp": "./dist/cli.js"
+    "meta-ads-mcp": "dist/cli.js"
   },
   "exports": {
     ".": {
@@ -66,11 +66,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GetMCPAds/facebook-ads-MCP.git"
+    "url": "git+https://github.com/getmcpads-com/meta-ads-mcp-server.git"
   },
-  "homepage": "https://github.com/GetMCPAds/facebook-ads-MCP#readme",
+  "homepage": "https://github.com/getmcpads-com/meta-ads-mcp-server#readme",
   "bugs": {
-    "url": "https://github.com/GetMCPAds/facebook-ads-MCP/issues"
+    "url": "https://github.com/getmcpads-com/meta-ads-mcp-server/issues"
   },
   "author": "GetMCPAds (https://www.getmcpads.com)",
   "publishConfig": {

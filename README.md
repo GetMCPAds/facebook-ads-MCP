@@ -1,6 +1,6 @@
-# facebook-ads-MCP
+# meta-ads-mcp-server
 
-[![CI](https://github.com/GetMCPAds/facebook-ads-MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/GetMCPAds/facebook-ads-MCP/actions/workflows/ci.yml)
+[![CI](https://github.com/getmcpads-com/meta-ads-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/getmcpads-com/meta-ads-mcp-server/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-brightgreen.svg)](package.json)
 
@@ -11,8 +11,13 @@ read and analyse your advertising data, and change it if you choose to.
 You run it. Your token stays on your machine. Nothing is proxied through a third party.
 
 ```bash
-npx -y @getmcpads/facebook-ads-mcp
+npx -y @getmcpads/meta-ads-mcp-server
 ```
+
+> **Prefer not to run it yourself?** [getmcpads.com](https://www.getmcpads.com) is the hosted
+> version of this server, with Meta Ads alongside Google Ads, TikTok Ads, Pinterest Ads, GA4 and
+> Search Console behind a single endpoint, hosted OAuth, and cross-platform reporting.
+> Same tools, same safety model, no setup.
 
 ---
 
@@ -44,22 +49,24 @@ one that returns your numbers.
 Meta ships an official MCP server, hosted at `mcp.facebook.com/ads`. It is a good product.
 Here is an honest comparison, because the right choice depends on what you need.
 
-| | Meta's official server | This server |
-|---|---|---|
-| Hosting | Meta-hosted, remote | **You host it.** stdio, local process |
-| Data path | Through Meta's endpoint | **Direct to the Graph API.** No intermediary |
-| Auth | Meta Business OAuth, 2 clicks | You bring a token, which is more setup (see below) |
-| Tools | 29 | **44** (34 read + 10 write) |
-| Writes | Applied directly | **Preview first**, applied only on `confirm: true` |
-| Metric compatibility | None | **Query planner splits incompatible requests** |
-| Auditable | No | **Yes.** Apache-2.0, read every line |
-| Modifiable | No | **Fork it** |
-| Help Center search | ✅ | ❌ |
-| Catalog creation | ✅ | ❌ (catalog *reads* are supported) |
+| | Meta's official server | This server | [getmcpads.com](https://www.getmcpads.com) |
+|---|---|---|---|
+| Hosting | Meta-hosted, remote | **You host it.** stdio, local process | Hosted for you |
+| Data path | Through Meta's endpoint | **Direct to the Graph API.** No intermediary | Through our gateway |
+| Auth | Meta Business OAuth, 2 clicks | You bring a token, which is more setup (see below) | Hosted OAuth |
+| Tools | 29 | **44** (34 read + 10 write) | 44, plus 5 other platforms |
+| Writes | Applied directly | **Preview first**, applied only on `confirm: true` | Preview first |
+| Metric compatibility | None | **Query planner splits incompatible requests** | Same planner |
+| Auditable | No | **Yes.** Apache-2.0, read every line | This server, audited |
+| Modifiable | No | **Fork it** | No |
+| Help Center search | ✅ | ❌ | ❌ |
+| Catalog creation | ✅ | ❌ (catalog *reads* are supported) | ❌ |
 
 **Choose Meta's** if you want the fastest possible setup and don't need to see the code.
 **Choose this one** if you need your data to stay on your infrastructure, want to audit or
 extend what the model can do, or want writes that can't fire on the first call.
+**Choose [getmcpads.com](https://www.getmcpads.com)** if you want this server's capabilities
+without running it, or you need more than one ad platform in the same conversation.
 
 ---
 
@@ -124,9 +131,9 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 ```json
 {
   "mcpServers": {
-    "facebook-ads": {
+    "meta-ads": {
       "command": "npx",
-      "args": ["-y", "@getmcpads/facebook-ads-mcp"],
+      "args": ["-y", "@getmcpads/meta-ads-mcp-server"],
       "env": {
         "META_ACCESS_TOKEN": "your-token-here"
       }
@@ -140,7 +147,7 @@ Restart Claude Desktop. Ask it: *"list my Meta ad accounts"*.
 ### Claude Code
 
 ```bash
-claude mcp add facebook-ads --env META_ACCESS_TOKEN=your-token-here -- npx -y @getmcpads/facebook-ads-mcp
+claude mcp add meta-ads --env META_ACCESS_TOKEN=your-token-here -- npx -y @getmcpads/meta-ads-mcp-server
 ```
 
 ### Cursor
@@ -150,8 +157,8 @@ claude mcp add facebook-ads --env META_ACCESS_TOKEN=your-token-here -- npx -y @g
 ### From source
 
 ```bash
-git clone https://github.com/GetMCPAds/facebook-ads-MCP.git
-cd facebook-ads-MCP
+git clone https://github.com/getmcpads-com/meta-ads-mcp-server.git
+cd meta-ads-mcp-server
 npm install && npm run build
 cp .env.example .env   # then fill in META_ACCESS_TOKEN
 npm start

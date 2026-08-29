@@ -6,10 +6,10 @@ import path from "node:path";
 
 const MCP = {
   displayName: "Meta Ads MCP",
-  packageName: "@getmcpads/facebook-ads-mcp",
-  binName: "facebook-ads-mcp",
+  packageName: "@getmcpads/meta-ads-mcp-server",
+  binName: "meta-ads-mcp",
   repoName: "meta-ads-mcp",
-  claudeKeys: ["meta-ads-mcp", "facebook-mcp", "facebook-ads-mcp"],
+  claudeKeys: ["meta-ads-mcp", "facebook-mcp", "meta-ads-mcp"],
   requiredEnv: ["META_ACCESS_TOKEN"],
   requiredEnvAlternatives: [],
   optionalEnv: ["META_API_VERSION", "LOG_LEVEL"],

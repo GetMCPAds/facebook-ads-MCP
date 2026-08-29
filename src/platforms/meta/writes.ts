@@ -1,5 +1,5 @@
 /**
- * facebook-ads-MCP: an open-source MCP server for the Facebook (Meta) Ads API.
+ * meta-ads-mcp-server: an open-source MCP server for the Facebook (Meta) Ads API.
  * Copyright 2026 GetMCPAds. https://www.getmcpads.com
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -9,7 +9,7 @@
  * These are registered only when `META_ENABLE_WRITES` is set. Reading needs the
  * `ads_read` permission; everything in this file needs `ads_management`.
  *
- * Part of facebook-ads-MCP: https://github.com/GetMCPAds/facebook-ads-MCP
+ * Part of meta-ads-mcp-server: https://github.com/getmcpads-com/meta-ads-mcp-server
  * Managed, multi-platform version: https://www.getmcpads.com
  */
 

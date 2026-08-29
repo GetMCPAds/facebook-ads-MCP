@@ -6,8 +6,8 @@ Thanks for considering a contribution. This project is maintained by
 ## Getting set up
 
 ```bash
-git clone https://github.com/GetMCPAds/facebook-ads-MCP.git
-cd facebook-ads-MCP
+git clone https://github.com/getmcpads-com/meta-ads-mcp-server.git
+cd meta-ads-mcp-server
 npm install
 cp .env.example .env
 ```
